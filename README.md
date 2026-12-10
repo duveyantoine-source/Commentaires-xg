@@ -11,7 +11,7 @@ Cahier des charges complet : [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md).
 
 1. Sur GitHub, ouvrez le dépôt → **Settings** → **Pages**.
 2. *Build and deployment* → *Source* : **Deploy from a branch** ; *Branch* : **main** / **(root)** → **Save**.
-3. Après une minute, l'adresse du site s'affiche en haut de cette page (du type `https://lemoa869121.github.io/Commentaires/`).
+3. Après une minute, l'adresse du site s'affiche en haut de cette page (pour ce dépôt : `https://duveyantoine-source.github.io/Commentaires-xg/`).
 
 > GitHub Pages sur un dépôt **privé** demande un abonnement GitHub payant (Pro, Team ou Enterprise).
 > Avec un compte gratuit, il faut rendre le dépôt public. Les listes et les textes réglementaires deviennent alors visibles par tous.
@@ -38,8 +38,25 @@ Les modifications apparaissent tout de suite dans votre navigateur, et pour tous
 |---|---|
 | `data/config.json` | gammes, séries, conditions, types, toutes les listes déroulantes, et les listes et cases à cocher ajoutées depuis le panneau |
 | `data/textes.json` | textes automatiques (réglementaires, mise en œuvre, renforts…) et leurs déclencheurs |
+| `data/base.json` | liaison avec la base FFR : adresse, correspondances, affichage |
 
 Dans un texte, une ligne qui commence par `- ` devient une puce. Deux espaces avant le `-` ajoutent un niveau de retrait. `**mot**` met le mot en gras.
+
+## Liaison avec la base FFR
+
+L'application lit en direct les données publiées par le configurateur
+[`ffr-configurateur-2026`](https://github.com/duveyantoine-source/ffr-configurateur-2026). La lecture est **seule** : rien n'est écrit dans la base.
+Réglages : `data/base.json` (adresse, fichiers lus, correspondances des valeurs, affichage).
+
+| Donnée de la base | Utilisation dans Commentaires |
+|---|---|
+| `data/packs_quincaillerie.json` | bloc 8, liste **Pack quincaillerie (base FFR)** : packs compatibles avec la gamme, le niveau RC et l'antipanique choisis. Le titre et le descriptif s'écrivent sous « Vantail principal ». |
+| `data/articles.json` | dans un texte automatique, `{{art:032800}}` devient « 032.800F.50 – désignation » ; `{{art:032800\|ref}}` ou `{{art:032800\|designation}}` pour une seule partie |
+| `data/vitrages.json` | Remplissages : parclose et joints validés pour l'épaisseur de vitrage saisie (Unico, Presto) |
+
+Le voyant de l'en-tête indique l'état : **connectée**, **copie du …** (base injoignable, dernière copie gardée dans le navigateur) ou **indisponible**
+(l'outil fonctionne alors comme avant, sans packs ni désignations). Pour essayer une autre base, ajoutez `?base=https://…/` à l'adresse.
+Quand la base passera sur un serveur (phase 2), seule l'adresse de `data/base.json` change.
 
 ## Organisation du code
 
@@ -47,6 +64,7 @@ Dans un texte, une ligne qui commence par `- ` devient une puce. Deux espaces av
 index.html           application
 admin.html           panneau de contrôle
 css/style.css        mise en page (css/admin.css pour le panneau)
+js/base.js           liaison en lecture avec la base FFR (packs, articles, abaque vitrage)
 js/regles.js         règles d'affichage (EI120, Thermfix, vantaux…) — utilisées par le formulaire ET le texte
 js/generateur.js     rédaction du commentaire + mise en forme HTML / texte brut
 js/formulaire.js     construction du formulaire à partir de config.json

@@ -74,7 +74,8 @@
         pions: { on: false },
         goujons: { on: false, nb: '' },
         profil: { on: false, serrure: false, fermePorte: false },
-        ventouses: { on: false, texte: '' }
+        ventouses: { on: false, texte: '' },
+        pack: ''
       },
       vs: {
         rosaces: Object.assign(cotes(), { finition: '', securite: false }),
@@ -131,7 +132,8 @@
   // Convertit un texte de bibliothèque (« - » / indentation de 2 espaces) en lignes.
   function lignesBibliotheque(texte, nivBase, gras) {
     const out = [];
-    String(texte || '').split(/\r?\n/).forEach(l => {
+    const B = window.BaseFFR;
+    String(B ? B.resoudre(texte) : texte || '').split(/\r?\n/).forEach(l => {
       if (!l.trim()) return;
       const m = l.match(/^(\s*)[-•o]\s+(.*)$/);
       if (m) out.push(li(m[2].trim(), nivBase + Math.floor(m[1].replace(/\t/g, '  ').length / 2), gras));
@@ -313,6 +315,9 @@
         [['vitrage', T('remp.vitrage')], ['panneau', T('remp.panneau') + (feuIci ? ' feu' : '')]].forEach(([cle, nom]) => {
           if (!r[cle].on) return;
           let l = nom + (vide(r[cle].ep) ? '' : ' ' + net(r[cle].ep) + ' mm') + ' ' + LIEU[k];
+          // Abaque vitrage de la base FFR : parclose et joints validés pour cette épaisseur.
+          const ab = cle === 'vitrage' && window.BaseFFR ? window.BaseFFR.vitrage(s.gamme, r[cle].ep) : null;
+          if (ab) l += ' (' + ab + ')';
           if (s.remp.aConfirmer && T('remp.aConfirmer')) l += ' — ' + (cle === 'vitrage' ? T('remp.aConfirmer') : T('remp.aConfirmer').replace(/ avec le verrier$/, ''));
           if (s.remp.selonPV && T('remp.selonPV')) l += ' — ' + T('remp.selonPV');
           items.push(li(l));
@@ -408,6 +413,17 @@
   function vantailPrincipal(s, cfg, horsGamme) {
     const v = s.vp, out = [];
     const d = (val, id) => dans(val, L(cfg, id));
+
+    // Pack de quincaillerie choisi dans la base FFR (ignoré s'il n'est plus compatible).
+    const B = window.BaseFFR;
+    if (B && v.pack && B.packsCompatibles(s, cfg).some(pk => pk.titre === v.pack)) {
+      const lp = B.lignesPack(v.pack, R.vsVisible(s, cfg));
+      if (lp) {
+        out.push(li(lp.titre));
+        lp.descriptif.forEach(x => out.push(li(x, 1)));
+        lp.articles.forEach(x => out.push(li(x, 1)));
+      }
+    }
 
     if (v.serrure.on) {
       const parts = [];

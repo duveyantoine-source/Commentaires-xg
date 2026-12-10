@@ -28,7 +28,15 @@
 
   async function charger() {
     const [config, textes] = await Promise.all([chargerFichier('config'), chargerFichier('textes')]);
-    return { config, textes };
+    // Liaison avec la base FFR : facultative, ne bloque jamais le démarrage.
+    let base = null;
+    if (window.BaseFFR) {
+      try {
+        const rep = await fetch('data/base.json?t=' + Date.now(), { cache: 'no-store' });
+        base = await window.BaseFFR.charger(rep.ok ? await rep.json() : null);
+      } catch (e) { base = null; }
+    }
+    return { config, textes, base };
   }
 
   window.Donnees = {

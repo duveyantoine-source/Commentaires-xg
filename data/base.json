@@ -1,0 +1,26 @@
+{
+  "_note": "Liaison en lecture avec la base FFR (dépôt ffr-configurateur-2026, publié sur GitHub Pages). actif:false coupe la liaison. Pour un essai sur une autre base : ajouter ?base=https://…/ à l'adresse de l'application.",
+  "version": 1,
+  "actif": true,
+  "url": "https://duveyantoine-source.github.io/ffr-configurateur-2026/",
+  "fichiers": {
+    "articles": "data/articles.json",
+    "packs": "data/packs_quincaillerie.json",
+    "vitrages": "data/vitrages.json"
+  },
+  "correspondances": {
+    "_note": "Valeurs de Commentaires (à gauche) → valeurs de la base FFR (à droite).",
+    "gammes": { "unico": "Unico", "presto": "Presto" },
+    "gammesVitrage": { "unico": "unico", "presto": "presto" },
+    "prefixeClassement": "CR",
+    "fonctionnement": {},
+    "_noteFonctionnement": "Laissé vide : le « Type de verrouillage » de la base (Mecanique / Automatique) ne correspond pas au fonctionnement de Commentaires (Mécanique / Motorisée…). Ex. ISEO classique = Mecanique, 319N classique = Automatique. À remplir si une règle sûre existe.",
+    "sortieAntipanique": "Anti panique sur vantail principal uniquement",
+    "sortieSansAntipanique": "Sans anti panique"
+  },
+  "affichage": {
+    "prefixePack": "Pack quincaillerie ",
+    "articlesDuPack": false,
+    "abaqueVitrage": true
+  }
+}

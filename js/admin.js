@@ -432,6 +432,10 @@
 
   // ---------- démarrage ----------
   document.addEventListener('DOMContentLoaded', () => {
+    // Sur GitHub Pages, le dépôt par défaut est celui qui publie le site (ex. owner.github.io/Commentaires-xg/).
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    if (m && seg && !/\.html$/i.test(seg)) $('#depot').value = m[1] + '/' + seg;
     try {
       const d = JSON.parse(lireStock(CLE_DEPOT) || 'null');
       if (d) { $('#depot').value = d.depot; $('#branche').value = d.branche; }

@@ -106,7 +106,8 @@
     rempAucun: (s, c) => !R.sectionsRemplissage(s, c).length,
     cremEnc: s => s.vs.cremone.type === 'Encastrée',
     cremApp: s => s.vs.cremone.type === 'En applique',
-    seriesVides: (s, c) => { const g = R.gamme(s, c); return !!g && !g.series.length; }
+    seriesVides: (s, c) => { const g = R.gamme(s, c); return !!g && !g.series.length; },
+    packsBase: (s, c) => !!(window.BaseFFR && window.BaseFFR.packsCompatibles(s, c).length)
   };
   ['chassis', 'porte', 'fixe', 'imposte', 'murRideau'].forEach(k => {
     REGLES['remp_' + k] = (s, c) => R.sectionsRemplissage(s, c).includes(k);
@@ -122,7 +123,8 @@
 
   const LISTES_DYN = {
     series: (s, c) => { const g = R.gamme(s, c); return g ? g.series : []; },
-    paumelles: (s, c) => R.typesPaumelles(s, c)
+    paumelles: (s, c) => R.typesPaumelles(s, c),
+    packs: (s, c) => (window.BaseFFR ? window.BaseFFR.packsCompatibles(s, c).map(p => p.titre) : [])
   };
 
   // ---------- construction ----------
@@ -238,6 +240,9 @@
       bloc(8, 'Quincaillerie — vantail principal',
         quand('quinc',
           note('Cochez les éléments à inclure dans le texte.'),
+          quand('packsBase', h('div', { class: 'sous-bloc base-ffr' },
+            champ('Pack quincaillerie (base FFR)', sel('vp.pack', [], { dyn: 'packs', label: 'Pack quincaillerie', vide: '— aucun pack —' })),
+            note('Packs compatibles avec la gamme, le niveau RC et l’antipanique choisis. Le titre et le descriptif du pack s’écrivent sous « Vantail principal ».'))),
           el('vp.serrure', rangee(
             sel('vp.serrure.points', L('serrurePoints').map(v => ({ v, l: v + (v === '1' ? ' point' : ' points') })), { label: 'Nombre de points' }),
             sel('vp.serrure.pene', L('serrurePene'), { label: 'Pêne' }),

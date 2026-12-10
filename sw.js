@@ -1,12 +1,12 @@
 /* Service worker : rend l'application installable et utilisable hors connexion.
    Stratégie « réseau d'abord » : en ligne, on prend toujours la dernière version
    publiée (mises à jour automatiques) ; hors ligne, on sert la dernière copie gardée. */
-const CACHE = 'commentaires-v1';
+const CACHE = 'commentaires-v2';
 const FICHIERS = [
   './', 'index.html', 'admin.html', 'manifest.webmanifest',
   'css/style.css', 'css/admin.css',
-  'js/regles.js', 'js/generateur.js', 'js/donnees.js', 'js/formulaire.js', 'js/app.js', 'js/admin.js', 'js/pwa.js',
-  'data/config.json', 'data/textes.json',
+  'js/regles.js', 'js/base.js', 'js/generateur.js', 'js/donnees.js', 'js/formulaire.js', 'js/app.js', 'js/admin.js', 'js/pwa.js',
+  'data/config.json', 'data/textes.json', 'data/base.json',
   'icones/icone-192.png', 'icones/icone-512.png'
 ];
 
