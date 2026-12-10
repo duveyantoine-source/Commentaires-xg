@@ -104,6 +104,16 @@
     ta.focus();
   }
 
+  function afficherBase() {
+    const el = $('#etat-base');
+    const d = window.BaseFFR && window.BaseFFR.description();
+    if (!el || !d) return;
+    el.textContent = d.texte;
+    el.title = d.detail;
+    el.className = 'etat-base ' + d.classe;
+    el.hidden = false;
+  }
+
   async function demarrer() {
     try {
       ({ config: cfg, textes } = await window.Donnees.charger());
@@ -113,6 +123,7 @@
         String(e.message || e) + '</small></div>';
       return;
     }
+    afficherBase();
     etat = G.fusionner(G.etatInitial(cfg), restaurer());
     F.construire(form(), cfg);
     F.synchroniser(form(), etat, cfg);

@@ -133,3 +133,11 @@ dialog .actions { justify-content: flex-end; }
 }
 .champ > select, .champ > input, .champ > .avec-unite { align-self: flex-start; }
 .details .champ > input[type=text] { width: min(460px, 100%); }
+
+/* Liaison base FFR : voyant dans l'en-tête */
+.etat-base { margin-right: auto; font-size: 11pt; padding: 3px 10px; border-radius: 12px; background: rgba(255,255,255,.12); color: #e6edf3; cursor: help; }
+.etat-base::before { content: '●'; margin-right: 6px; }
+.etat-base.ok::before { color: #6fcf8a; }
+.etat-base.cache::before { color: #f2b33d; }
+.etat-base.ko::before { color: #ff8a6b; }
+.base-ffr { border-left: 3px solid #f2b33d; }
